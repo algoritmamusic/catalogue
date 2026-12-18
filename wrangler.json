@@ -1,0 +1,36 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "catalogue",
+	"main": "./src/llms-txt-worker/index.ts",
+	"compatibility_date": "2025-10-08",
+	"compatibility_flags": ["nodejs_compat"],
+	"upload_source_maps": true,
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"directory": "./dist/client",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": ["/api", "/api/*", "/llms.txt", "/llms-full.txt"]
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "ENRICHMENT_CACHE",
+			"id": "073d3f5a2406448b82f04a3c50177a47"
+		}
+	],
+	"vars": {
+		"MERCHANT_NAME": "Catalogue",
+		"MERCHANT_DESCRIPTION": "Albums catalog powered by Catalogue llm.txt",
+		"STORE_CURRENCY": "IDR",
+		"SHIPPING_POLICY": "FedEx Privacy",
+		"RETURN_POLICY": "FedEx Policy",
+		"SHOPIFY_STORE_DOMAIN": "catalogue.algoritmamusic.web.id",
+		"MERCHANT_VERTICAL": "general retail",
+		"ENRICHMENT_CACHE_TTL": "3600",
+		"AI_MODEL": "@cf/google/gemma-4-26b-a4b-it"
+	}
+}
